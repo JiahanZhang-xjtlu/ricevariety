@@ -36,16 +36,21 @@ trained model as the BIO215 Shiny application.
 
 ## Dataset
 
-The package is based on the Rice Dataset Commeo and Osmancik. The
-dataset contains 3,810 observations, where each observation represents
-one rice grain described by morphology-based phenotype measurements.
+The package is based on the Rice Dataset Commeo and Osmancik obtained
+from Kaggle.
 
-The prediction target is `Class`, with two possible labels:
+The dataset contains 3,810 observations and 8 variables. Each
+observation represents one individual rice grain. Seven variables are
+numerical morphology-based phenotype measurements used as model input,
+and `Class` is the target variable used for classification.
+
+The target variable is `Class`, which contains two possible biological
+classes:
 
 - `Cammeo`
 - `Osmancik`
 
-The seven required input features are:
+The model uses the following seven numerical input features:
 
 | Feature | Description | Type | Measurement scale |
 |:---|:---|:---|:---|
@@ -57,13 +62,19 @@ The seven required input features are:
 | `Convex_Area` | Area of the grain convex hull | Numeric | Pixel area |
 | `Extent` | Grain area divided by bounding-box area | Numeric | Unitless |
 
-The input column names must match the names above. All seven required
-values must be finite numeric measurements.
+For prediction, the input data must contain all seven feature columns
+with exactly the same column names. All seven values must be finite
+numeric measurements. The target column `Class` is not required when
+using `predict_variety()`, because the function predicts the class for
+new observations.
 
-The dataset is available from
-[Kaggle](https://www.kaggle.com/datasets/muratkokludataset/rice-dataset-commeo-and-osmancik)
-and the [UCI Machine Learning
-Repository](https://archive.ics.uci.edu/dataset/545/rice).
+The prediction output contains the predicted class and the estimated
+probability of the Cammeo class. A Cammeo probability greater than or
+equal to 0.50 is classified as `Cammeo`; a probability below 0.50 is
+classified as `Osmancik`.
+
+The dataset used in this project is available from
+[Kaggle](https://www.kaggle.com/datasets/muratkokludataset/rice-dataset-commeo-and-osmancik).
 
 ## Installation
 
