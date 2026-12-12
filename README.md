@@ -60,7 +60,7 @@ Repository](https://archive.ics.uci.edu/dataset/545/rice).
 
 ``` r
 install.packages("remotes")
-remotes::install_github("JiahanZhang-xjtu/ricevariety")
+remotes::install_github("JiahanZhang-xjtlu/ricevariety")
 ```
 
 The public GitHub repository is:
