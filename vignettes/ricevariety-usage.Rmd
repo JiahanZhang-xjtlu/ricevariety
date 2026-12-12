@@ -1,0 +1,236 @@
+---
+title: "Using ricevariety for Reproducible Rice Variety Prediction"
+author: "BIO215 Project Team"
+date: "`r Sys.Date()`"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Using ricevariety for Reproducible Rice Variety Prediction}
+  %\VignetteEngine{knitr::rmarkdown}
+  \usepackage[utf8]{inputenc}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 5
+)
+
+library(ricevariety)
+```
+
+# Overview
+
+The `ricevariety` package provides a reproducible bioinformatics
+workflow for classifying two rice varieties, Cammeo and Osmancik,
+using numerical grain morphology measurements.
+
+The package contains the trained prediction model developed for the
+BIO215 capstone project. It applies the same prediction procedure used
+in the project Shiny application.
+
+# Installation
+
+Install the development version from GitHub:
+
+```{r install, eval=FALSE}
+install.packages("remotes")
+
+remotes::install_github(
+  "JiahanZhang-xjtlu/ricevariety",
+  upgrade = FALSE
+)
+```
+
+Then load the package:
+
+```{r load-package}
+library(ricevariety)
+```
+
+# Required input data
+
+The prediction function requires a non-empty `data.frame` containing
+the following seven numeric feature columns:
+
+- `Area`
+- `Perimeter`
+- `Major_Axis_Length`
+- `Minor_Axis_Length`
+- `Eccentricity`
+- `Convex_Area`
+- `Extent`
+
+Additional columns are allowed and are ignored during prediction.
+
+The feature definitions and measurement conditions should be compatible
+with those used in the original dataset and model development process.
+
+# Example input
+
+The package includes an example input file:
+
+```{r locate-example}
+example_path <- system.file(
+  "extdata",
+  "example_input.csv",
+  package = "ricevariety",
+  mustWork = TRUE
+)
+
+example_input <- read.csv(
+  example_path,
+  stringsAsFactors = FALSE
+)
+
+example_input
+```
+
+# Making predictions
+
+Use `predict_variety()` to classify the observations:
+
+```{r prediction}
+prediction <- predict_variety(example_input)
+
+prediction
+```
+
+The returned data frame contains:
+
+- `predicted_class`: predicted variety, either `Cammeo` or `Osmancik`
+- `probability_cammeo`: estimated probability of the Cammeo class
+
+The output preserves the original row order:
+
+```{r output-check}
+nrow(prediction) == nrow(example_input)
+```
+
+# Making a prediction with new data
+
+New observations can be supplied directly as a data frame:
+
+```{r new-data}
+new_observation <- data.frame(
+  Area = 15200,
+  Perimeter = 510,
+  Major_Axis_Length = 210,
+  Minor_Axis_Length = 92,
+  Eccentricity = 0.90,
+  Convex_Area = 15400,
+  Extent = 0.75
+)
+
+predict_variety(new_observation)
+```
+
+# Input validation
+
+The function checks whether the input data contain all required feature
+columns and whether the values are valid for prediction.
+
+For example, this input is invalid because `Area` is missing:
+
+```{r invalid-input, eval=FALSE}
+invalid_input <- data.frame(
+  Perimeter = 510,
+  Major_Axis_Length = 210,
+  Minor_Axis_Length = 92,
+  Eccentricity = 0.90,
+  Convex_Area = 15400,
+  Extent = 0.75
+)
+
+predict_variety(invalid_input)
+```
+
+# Model performance
+
+The model was evaluated on an independent held-out test set containing
+762 observations.
+
+The main performance metrics are available inside the installed package:
+
+```{r metrics}
+metrics_path <- system.file(
+  "extdata",
+  "results",
+  "test_metrics.csv",
+  package = "ricevariety",
+  mustWork = TRUE
+)
+
+test_metrics <- read.csv(
+  metrics_path,
+  stringsAsFactors = FALSE
+)
+
+test_metrics
+```
+
+The package also includes model interpretation results:
+
+```{r interpretation-files}
+importance_path <- system.file(
+  "extdata",
+  "results",
+  "permutation_importance.csv",
+  package = "ricevariety",
+  mustWork = TRUE
+)
+
+shap_path <- system.file(
+  "extdata",
+  "results",
+  "shap_summary.csv",
+  package = "ricevariety",
+  mustWork = TRUE
+)
+
+permutation_importance <- read.csv(
+  importance_path,
+  stringsAsFactors = FALSE
+)
+
+shap_summary <- read.csv(
+  shap_path,
+  stringsAsFactors = FALSE
+)
+
+head(permutation_importance)
+head(shap_summary)
+```
+
+# Reproducibility
+
+The package bundles the trained model and applies the same prediction
+logic used in the BIO215 project.
+
+This allows users to install the package on another computer and
+reproduce predictions without retraining the model.
+
+The package also provides example input data, example predictions,
+performance results, and interpretation outputs.
+
+# Scope and limitations
+
+This package is intended for reproducible classification within the
+scope of the two classes and measurement conditions represented in the
+training data.
+
+It should not be interpreted as a universal classifier for all rice
+varieties, all biological samples, or all measurement systems.
+
+Predictions may be affected by differences in image acquisition,
+segmentation, preprocessing, feature extraction, and measurement scale.
+
+# Related resources
+
+- GitHub repository:
+  <https://github.com/JiahanZhang-xjtlu/ricevariety>
+- BIO215 Shiny application: `TO_BE_ADDED`
+```

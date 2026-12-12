@@ -8,6 +8,7 @@ ricevariety
   - [Basic usage](#basic-usage)
   - [Function documentation](#function-documentation)
   - [Model performance](#model-performance)
+  - [Model interpretation](#model-interpretation)
   - [Analysis workflow](#analysis-workflow)
   - [ROC and precision-recall curves](#roc-and-precision-recall-curves)
   - [Feature importance and SHAP
@@ -21,35 +22,43 @@ ricevariety
 
 ## Overview
 
-The `ricevariety` R package provides a reproducible machine-learning
-prediction function for distinguishing two rice varieties, `Cammeo` and
-`Osmancik`, from grain morphology measurements.
+The `ricevariety` R package provides a reproducible bioinformatics
+workflow for classifying biological phenotype observations from
+rice-grain morphology measurements.
 
-This project is an agricultural bioinformatics and computational biology
-application. The model uses biological phenotype measurements derived
-from rice grains and provides a reproducible classification workflow
-that can be used from R.
+The project formulates rice-variety identification as a biological data
+classification problem. It combines structured phenotype data,
+machine-learning prediction, model interpretation, and reproducible
+software implementation.
 
-The package implements the same trained model used by the BIO215 Shiny
-application.
+The package provides a documented prediction function and uses the same
+trained model as the BIO215 Shiny application.
 
 ## Dataset
 
-The dataset contains 3,810 rice-grain observations and seven numeric
-input features:
+The package is based on the Rice Dataset Commeo and Osmancik. The
+dataset contains 3,810 observations, where each observation represents
+one rice grain described by morphology-based phenotype measurements.
 
-- `Area`
-- `Perimeter`
-- `Major_Axis_Length`
-- `Minor_Axis_Length`
-- `Eccentricity`
-- `Convex_Area`
-- `Extent`
-
-The target variable is `Class`, with two possible labels:
+The prediction target is `Class`, with two possible labels:
 
 - `Cammeo`
 - `Osmancik`
+
+The seven required input features are:
+
+| Feature | Description | Type | Measurement scale |
+|:---|:---|:---|:---|
+| `Area` | Area of the rice grain | Numeric | Pixel area |
+| `Perimeter` | Boundary length of the rice grain | Numeric | Pixel length |
+| `Major_Axis_Length` | Length of the fitted major axis | Numeric | Pixel length |
+| `Minor_Axis_Length` | Length of the fitted minor axis | Numeric | Pixel length |
+| `Eccentricity` | Eccentricity of the fitted ellipse | Numeric | Unitless |
+| `Convex_Area` | Area of the grain convex hull | Numeric | Pixel area |
+| `Extent` | Grain area divided by bounding-box area | Numeric | Unitless |
+
+The input column names must match the names above. All seven required
+values must be finite numeric measurements.
 
 The dataset is available from
 [Kaggle](https://www.kaggle.com/datasets/muratkokludataset/rice-dataset-commeo-and-osmancik)
@@ -58,16 +67,28 @@ Repository](https://archive.ics.uci.edu/dataset/545/rice).
 
 ## Installation
 
+Install the development version of the package from the public GitHub
+repository:
+
 ``` r
 install.packages("remotes")
-remotes::install_github("JiahanZhang-xjtlu/ricevariety")
+remotes::install_github("JiahanZhang-xjtlu/ricevariety", upgrade = FALSE)
+```
+
+After installation, load the package with:
+
+``` r
+library(ricevariety)
 ```
 
 The public GitHub repository is:
 
-<https://github.com/JiahanZhang-xjtu/ricevariety>
+<https://github.com/JiahanZhang-xjtlu/ricevariety>
 
 ## Basic usage
+
+The package includes an example input file that can be used to test the
+prediction function:
 
 ``` r
 library(ricevariety)
@@ -92,8 +113,16 @@ prediction
     ## 1          Cammeo          0.9999407
     ## 2        Osmancik          0.3955581
 
-The function returns the predicted class and the estimated probability
-of the `Cammeo` class.
+The function returns one prediction for each input row.
+
+The `predicted_class` column contains the final classification:
+
+- `Cammeo` if the Cammeo probability is greater than or equal to 0.50;
+- `Osmancik` if the Cammeo probability is below 0.50.
+
+The `probability_cammeo` column reports the estimated probability of the
+Cammeo class. It is a probability estimate, not a guarantee of
+biological identity.
 
 ## Function documentation
 
@@ -103,17 +132,35 @@ The main exported function is:
 predict_variety(data)
 ```
 
-`data` must be a non-empty `data.frame` containing the seven required
-numeric feature columns. Extra columns are ignored.
+The input must be a non-empty `data.frame` containing these seven
+required numeric columns:
 
-The output contains:
+``` text
+Area
+Perimeter
+Major_Axis_Length
+Minor_Axis_Length
+Eccentricity
+Convex_Area
+Extent
+```
+
+Extra columns are allowed and are ignored. Missing columns, non-numeric
+values, missing values, and invalid geometric measurements produce an
+error.
+
+The output is a `data.frame` with the same row order as the input:
 
 - `predicted_class`: predicted `Cammeo` or `Osmancik` label;
-- `probability_cammeo`: predicted probability of the `Cammeo` class.
+- `probability_cammeo`: estimated probability of the `Cammeo` class.
+
+For the complete function documentation, run:
 
 ``` r
 help("predict_variety", package = "ricevariety")
 ```
+
+\`\`\`
 
 ## Model performance
 
@@ -130,9 +177,24 @@ The model was evaluated on an independent held-out test set containing
 | Specificity |        0.9266 |
 | F1 score    |        0.8865 |
 
+AUROC and AUPRC describe the model’s ability to distinguish the two
+classes across different probability thresholds. Accuracy describes the
+proportion of correctly classified observations, while the F1 score
+summarizes the balance between precision and sensitivity.
+
 These results indicate good discrimination on the held-out test data.
 They should be interpreted within the scope of this dataset and its
 measurement conditions.
+
+## Model interpretation
+
+Permutation importance and SHAP analysis were used to interpret how
+morphology-based features contributed to predictions.
+
+The model uses engineered morphology features related to grain size,
+axis dimensions, aspect ratio, circularity, solidity, and bounding-box
+extent. These features describe observable biological phenotype
+differences between the two classes.
 
 ## Analysis workflow
 
@@ -178,20 +240,30 @@ BIO215 Part 1 model and the corresponding Shiny application.
 
 ## Limitations
 
-This model was developed for distinguishing the two varieties
-represented in the dataset. It should not be interpreted as a universal
-rice-variety classifier.
+This model was developed to distinguish only the two classes represented
+in the dataset: Cammeo and Osmancik. It should not be interpreted as a
+universal classifier for all rice varieties.
 
-Performance may change when the model is applied to measurements,
-laboratories, or rice varieties outside the original data distribution.
+The input variables are morphology measurements derived from grain
+observations. Prediction performance may change when measurements are
+obtained using different imaging protocols, instruments, preprocessing
+procedures, or sampling conditions.
 
-Future work could include external validation, additional rice
-varieties, probability calibration, broader feature engineering, and
-testing on independently collected data.
+The model has been evaluated using the available dataset but requires
+external validation on independently collected observations before being
+applied in a new biological setting.
+
+The package provides computational predictions and should be used as an
+analytical support tool rather than as a replacement for biological or
+taxonomic verification.
+
+Future work could include external validation, additional varieties,
+probability calibration, broader feature engineering, and testing on
+independently collected biological data.
 
 ## Related project links
 
-- GitHub R package: <https://github.com/JiahanZhang-xjtu/ricevariety>
+- GitHub R package: <https://github.com/JiahanZhang-xjtlu/ricevariety>
 - Shiny application: `TO_BE_ADDED`
 
 ## License

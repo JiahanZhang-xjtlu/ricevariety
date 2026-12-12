@@ -1,11 +1,12 @@
 Package: ricevariety
-Title: Prediction of Rice Varieties from Grain Morphology
+Title: Reproducible Bioinformatics Prediction of Rice Varieties
 Version: 0.1.0
-Authors@R: person("BIO215 Project Team G07 Jiahan.Zhang", role = c("aut", "cre"), email = "Jiahan.Zhang24@student.xjtlu.edu.cn")
-Description: Provides a reproducible prediction function for classifying Cammeo and Osmancik rice varieties from grain morphology measurements.
+Authors@R: person("Jiahan", "Zhang", email = "Jiahan.Zhang24@student.xjtlu.edu.cn", role = c("aut", "cre"))
+Description: Provides a reproducible bioinformatics workflow for classifying Cammeo and Osmancik rice varieties from numerical grain morphology measurements. The package includes a trained prediction model, an exported prediction function, example data, model performance results, and interpretation outputs.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
 Imports:
     stats,
     utils
@@ -13,5 +14,7 @@ Suggests:
     knitr,
     rmarkdown,
     testthat (>= 3.0.0)
+VignetteBuilder: knitr
 Config/testthat/edition: 3
-Config/roxygen2/version: 8.1.0
+URL: https://github.com/JiahanZhang-xjtlu/ricevariety
+BugReports: https://github.com/JiahanZhang-xjtlu/ricevariety/issues
