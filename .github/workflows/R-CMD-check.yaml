@@ -11,6 +11,8 @@ on:
       - main
       - master
 
+permissions: read-all
+
 jobs:
   R-CMD-check:
     runs-on: ubuntu-latest
@@ -24,15 +26,16 @@ jobs:
         with:
           r-version: release
 
+      - name: Set up Pandoc
+        uses: r-lib/actions/setup-pandoc@v2
+
       - name: Set up R dependencies
         uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          needs: |
-            check
-            vignettes
+          extra-packages: any::rcmdcheck
+          needs: check
 
       - name: Check package
         uses: r-lib/actions/check-r-package@v2
         with:
-          error-on: error
-          check-dir: check
+          error-on: '"error"'
