@@ -6,7 +6,6 @@ Description: Provides a reproducible bioinformatics workflow for classifying Cam
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Imports:
     stats,
     utils
@@ -18,3 +17,4 @@ VignetteBuilder: knitr
 Config/testthat/edition: 3
 URL: https://github.com/JiahanZhang-xjtlu/ricevariety
 BugReports: https://github.com/JiahanZhang-xjtlu/ricevariety/issues
+Config/roxygen2/version: 8.1.0

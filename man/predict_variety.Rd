@@ -36,6 +36,11 @@ observations. The input measurements must use the same pixel-based
 measurement definitions and compatible measurement conditions as the
 original dataset.
 
+The package accepts seven raw morphology measurements. These inputs are
+transformed internally into five engineered shape predictors—
+\code{Log_Axis_Size}, \code{Log_Aspect_Ratio}, \code{Circularity}, \code{Solidity}, and
+\code{Extent}—which are used by the final engineered logistic regression model.
+
 A Cammeo probability greater than or equal to 0.50 is classified as
 Cammeo. A probability below 0.50 is classified as Osmancik.
 

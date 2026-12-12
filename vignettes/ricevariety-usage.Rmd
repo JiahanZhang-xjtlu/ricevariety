@@ -68,6 +68,12 @@ Additional columns are allowed and are ignored during prediction.
 
 The feature definitions and measurement conditions should be compatible
 with those used in the original dataset and model development process.
+The package accepts seven raw morphology measurements. These inputs are
+transformed internally into five engineered shape predictors:
+`Log_Axis_Size`, `Log_Aspect_Ratio`, `Circularity`, `Solidity`, and
+`Extent`. These predictors are used by the final engineered logistic
+regression model. Users do not need to calculate these engineered
+predictors manually.
 
 # Example input
 

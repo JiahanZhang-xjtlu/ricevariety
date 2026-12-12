@@ -9,12 +9,20 @@
 Tools for predicting Cammeo and Osmancik rice varieties
 from grain morphology measurements.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/JiahanZhang-xjtlu/ricevariety}
+  \item Report bugs at \url{https://github.com/JiahanZhang-xjtlu/ricevariety/issues}
+}
+
+}
 \author{
-\strong{Maintainer}: BIO215 Project Team G07 Jiahan.Zhang \email{Jiahan.Zhang24@student.xjtlu.edu.cn}
+\strong{Maintainer}: Jiahan Zhang \email{Jiahan.Zhang24@student.xjtlu.edu.cn}
 
 Authors:
 \itemize{
-  \item BIO215 Project Team G07 Jiahan.Zhang \email{Jiahan.Zhang24@student.xjtlu.edu.cn}
+  \item Jiahan Zhang \email{Jiahan.Zhang24@student.xjtlu.edu.cn}
 }
 
 }

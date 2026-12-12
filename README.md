@@ -41,8 +41,8 @@ from Kaggle.
 
 The dataset contains 3,810 observations and 8 variables. Each
 observation represents one individual rice grain. Seven variables are
-numerical morphology-based phenotype measurements used as model input,
-and `Class` is the target variable used for classification.
+raw numerical morphology measurements used as model input, and `Class`
+is the target variable used for classification.
 
 The target variable is `Class`, which contains two possible biological
 classes:
@@ -50,7 +50,8 @@ classes:
 - `Cammeo`
 - `Osmancik`
 
-The model uses the following seven numerical input features:
+The package accepts the following seven raw numerical input
+measurements:
 
 | Feature | Description | Type | Measurement scale |
 |:---|:---|:---|:---|
@@ -61,6 +62,11 @@ The model uses the following seven numerical input features:
 | `Eccentricity` | Eccentricity of the fitted ellipse | Numeric | Unitless |
 | `Convex_Area` | Area of the grain convex hull | Numeric | Pixel area |
 | `Extent` | Grain area divided by bounding-box area | Numeric | Unitless |
+
+The package accepts seven raw morphology measurements. These inputs are
+transformed internally into five engineered shape
+predictors—Log_Axis_Size, Log_Aspect_Ratio, Circularity, Solidity, and
+Extent—which are used by the final engineered logistic regression model.
 
 For prediction, the input data must contain all seven feature columns
 with exactly the same column names. All seven values must be finite
