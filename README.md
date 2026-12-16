@@ -36,7 +36,7 @@ trained model as the BIO215 Shiny application.
 
 ## Dataset
 
-The package is based on the Rice Dataset Commeo and Osmancik obtained
+The package is based on the Rice Dataset Cammeo and Osmancik obtained
 from Kaggle.
 
 The dataset contains 3,810 observations and 8 variables. Each
@@ -281,7 +281,8 @@ independently collected biological data.
 ## Related project links
 
 - GitHub R package: <https://github.com/JiahanZhang-xjtlu/ricevariety>
-- Shiny application: `TO_BE_ADDED`
+- Shiny application:
+  <https://bio215-luo.shinyapps.io/bio215-rice-classifier/>
 
 ## License
 

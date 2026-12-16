@@ -68,6 +68,7 @@ Additional columns are allowed and are ignored during prediction.
 
 The feature definitions and measurement conditions should be compatible
 with those used in the original dataset and model development process.
+
 The package accepts seven raw morphology measurements. These inputs are
 transformed internally into five engineered shape predictors:
 `Log_Axis_Size`, `Log_Aspect_Ratio`, `Circularity`, `Solidity`, and
@@ -238,5 +239,6 @@ segmentation, preprocessing, feature extraction, and measurement scale.
 
 - GitHub repository:
   <https://github.com/JiahanZhang-xjtlu/ricevariety>
-- BIO215 Shiny application: `TO_BE_ADDED`
-```
+- BIO215 Shiny application:
+  <https://bio215-luo.shinyapps.io/bio215-rice-classifier/>
+

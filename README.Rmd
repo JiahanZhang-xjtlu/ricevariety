@@ -18,7 +18,7 @@ The package provides a documented prediction function and uses the same trained 
 
 ## Dataset
 
-The package is based on the Rice Dataset Commeo and Osmancik obtained from Kaggle.
+The package is based on the Rice Dataset Cammeo and Osmancik obtained from Kaggle.
 
 The dataset contains 3,810 observations and 8 variables. Each observation represents one individual rice grain. Seven variables are raw numerical morphology measurements used as model input, and `Class` is the target variable used for classification.
 
@@ -193,7 +193,7 @@ Future work could include external validation, additional varieties, probability
 ## Related project links
 
 - GitHub R package: https://github.com/JiahanZhang-xjtlu/ricevariety
-- Shiny application: `TO_BE_ADDED`
+- Shiny application: <https://bio215-luo.shinyapps.io/bio215-rice-classifier/>
 
 ## License
 
