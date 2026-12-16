@@ -130,7 +130,6 @@ For the complete function documentation, run:
 ```r
 help("predict_variety", package = "ricevariety")
 ```
-```
 
 ## Model performance
 

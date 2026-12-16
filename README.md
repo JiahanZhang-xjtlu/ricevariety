@@ -177,8 +177,6 @@ For the complete function documentation, run:
 help("predict_variety", package = "ricevariety")
 ```
 
-\`\`\`
-
 ## Model performance
 
 The model was evaluated on an independent held-out test set containing
