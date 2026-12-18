@@ -176,6 +176,16 @@ For the complete function documentation, run:
 ``` r
 help("predict_variety", package = "ricevariety")
 ```
+## Consistency with the Shiny Application
+
+The Shiny application and the ricevariety R package use the same
+trained model (`rice_model.rds`) and underlying prediction function
+(`predict_rice()`). The R package exposes `predict_variety()` as a
+wrapper that automatically loads the bundled model and calls
+`predict_rice()` internally. This design simplifies the prediction
+interface while preserving the same input validation, feature
+engineering and prediction logic. Integration testing confirmed
+identical predicted classes across all 3,810 observations.
 
 ## Model performance
 
